@@ -2,6 +2,8 @@
 
 Management UI for Elwood pipelines, built with Next.js and Monaco.
 
+Elwood's goal is to keep integration logic portable across hyperscalers. Azure is the first published native cloud deployment; AWS and Google Cloud support are planned, with no committed release dates. The [cloud portability roadmap](https://github.com/max-favilli/elwood/blob/main/docs/cloud-portability.md) covers provider packages, installation and migration.
+
 New to Elwood? Read the [Pipelines introduction](https://github.com/max-favilli/elwood/blob/main/docs/pipelines.md), then follow [Build your first integration](https://github.com/max-favilli/elwood/blob/main/docs/first-integration.md). The tutorial covers YAML, a DSL script, real/mock tests, deployment and execution inspection using local demo systems. The backend's [documentation home](https://github.com/max-favilli/elwood/blob/main/docs/README.md) organizes the remaining guides and references.
 
 ## Local workspace
