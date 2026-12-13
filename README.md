@@ -2,6 +2,8 @@
 
 Management UI for Elwood pipelines, built with Next.js and Monaco.
 
+New to Elwood? Read the [Pipelines introduction](https://github.com/max-favilli/elwood/blob/main/docs/pipelines.md), then follow [Build your first integration](https://github.com/max-favilli/elwood/blob/main/docs/first-integration.md). The tutorial covers YAML, a DSL script, real/mock tests, deployment and execution inspection using local demo systems. The backend's [documentation home](https://github.com/max-favilli/elwood/blob/main/docs/README.md) organizes the remaining guides and references.
+
 ## Local workspace
 
 Use Node.js 22+ and the .NET SDK selected by the backend's `global.json`.
@@ -47,8 +49,8 @@ The backend handoff includes separate installation smoke commands for Deldo and 
 
 ## DSL alignment and validation
 
-The portal pins `@elwood-lang/core` to 0.7.25, matching the sibling backend
-baseline. It uses the published package, so production builds do not depend on
+The portal pins the TypeScript DSL package `@elwood-lang/core` to 0.7.25.
+It uses the published package, so production builds do not depend on
 the sibling checkout. When upgrading the DSL, update the dependency and lockfile
 together, then refresh and verify the bundled examples:
 
@@ -67,63 +69,25 @@ diagnostic: `hash()` and `rsaSign()` currently depend on CommonJS `require` and
 are unavailable in browsers and native Node ESM. The other 110 examples are
 checked against their expected outputs.
 
-The run panel's test execution flag labels execution history; it is not a dry
-run and can still call configured destinations.
+Real-system draft tests can call and change configured destinations. Choose **Mocks** for isolated fixture-based execution; an execution's test label alone does not make real connector calls a dry run.
 
-## Next.js development
-
-## Getting Started
-
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-## Local draft tests (M3)
+## Local draft tests
 
 Open a draft, choose **Test draft**, then explicitly select **Mocks** or **Real systems** under **Connectors**. Run stays disabled until a mode is selected. Mock mode offers **Replace fixtures with template** for the current editor snapshot. Edit response bodies and optional `expectBody` assertions, enter the trigger JSON and run. **Steps and data** shows transformed data, diagnostics and connector calls; the same inspection is available under **Executions**.
 
-Both sync and async definitions run synchronously for local tests without saving or deploying. Real tests use the host's test secret grants and can change external systems. Mock runs cannot contact real systems or access secrets. M5 connector support includes HTTP Basic/OAuth2, SQL Server procedures and Azure Blob reads/writes. M4 retry/resume/replay applies to deployed durable executions. Local supplied-trigger tests do not subscribe to RabbitMQ or Event Grid. See the backend's `docs/local-testing.md` for the JSON contract and API details.
+Both sync and async definitions run synchronously for local tests without saving or deploying. Real tests use the host's test secret grants and can change external systems. Mock runs cannot contact real systems or access secrets. Supported connectors include HTTP Basic/OAuth2, SQL Server procedures and Azure Blob reads/writes. Retry/resume/replay applies to deployed durable executions. Local supplied-trigger tests do not subscribe to RabbitMQ or Event Grid. See the backend's [local testing guide](https://github.com/max-favilli/elwood/blob/main/docs/local-testing.md) for the JSON contract and API details.
 
 ### Public HTTP sample pipelines
 
 Choose **New Pipeline → Start from** for Order echo, Cart creation and delivery, HTTP 503 failure or HTTP timeout. Each creates a draft with a unique name/endpoint and includes synthetic input and mock fixtures in **Test draft**. Select **Mocks** or **Real systems** explicitly. The error/timeout examples intentionally fail; their expected outcomes are shown in the panel.
 
-The cart example defaults to Postman Echo for delivery. Replace its output URL with your own Webhook.site receiving URL to inspect delivered requests there. See the backend's `docs/examples/public-http/README.md` for setup, limitations and verification. `npm run samples:sync` regenerates the checked-in sample bundle from the sibling backend repo; standalone portal clones use that bundle directly.
+The cart example defaults to Postman Echo for delivery. Replace its output URL with your own Webhook.site receiving URL to inspect delivered requests there. See the backend's [public HTTP examples](https://github.com/max-favilli/elwood/blob/main/docs/examples/public-http/README.md) for setup, limitations and verification. `npm run samples:sync` regenerates the checked-in sample bundle from the sibling backend repo; standalone portal clones use that bundle directly.
 
-### M5 connector samples
+### Connector samples
 
-The same **Start from** gallery now includes authenticated orders, product SQL/SAP and Deldo supplier imports. All three run with bundled mocks and no credentials. Real tests require host-owned Test secret/identity grants; deployment uses separate Run grants. **Steps and data → Connector calls** shows SQL/Blob operation metadata and results/receipts as well as HTTP headers/bodies. See the backend's `docs/connectors.md` and `docs/examples/connectors/README.md` for prerequisites and contracts. The Deldo example includes its `.elwood` scripts and returns five offers/six rejected rows from synthetic CSV.
+The same **Start from** gallery includes authenticated orders, product SQL/SAP and Deldo supplier imports. All three run with bundled mocks and no credentials. Real tests require host-owned Test secret/identity grants; deployment uses separate Run grants. **Steps and data → Connector calls** shows SQL/Blob operation metadata and results/receipts as well as HTTP headers/bodies. See the backend's [connector contracts](https://github.com/max-favilli/elwood/blob/main/docs/connectors.md) and [connector examples](https://github.com/max-favilli/elwood/blob/main/docs/examples/connectors/README.md) for prerequisites. The Deldo example includes its `.elwood` scripts and returns five offers/six rejected rows from synthetic CSV.
 
-M5 visual verification (7 October 2026): the Deldo mock flow completed through the portal; Blob metadata and SQL/Blob receipts were expanded, and the SQL receipt was reopened from execution history. See the backend’s `docs/implementation-plan.md` for the complete M5 closeout and review scope. Native cloud hosting and enforced output-blob retention remain M6 requirements.
+Historical M5 visual verification (7 October 2026): the Deldo mock flow completed through the portal; Blob metadata and SQL/Blob receipts were expanded, and the SQL receipt was reopened from execution history. See the backend’s `docs/implementation-plan.md` for that checkpoint and the [pilot handoff](https://github.com/max-favilli/elwood/blob/main/docs/pilot-handoff.md) for the subsequently released cloud hosting and retention behavior.
 
 
 ## Portal verification
