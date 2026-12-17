@@ -51,7 +51,8 @@ The backend handoff includes separate installation smoke commands for Deldo and 
 
 ## DSL alignment and validation
 
-The portal pins the TypeScript DSL package `@elwood-lang/core` to 0.7.25.
+The portal pins the TypeScript DSL package `@elwood-lang/core` to 0.7.27.
+This matches the Core/Json 0.7.27 language release, including keyword property names such as `$.from.address`.
 It uses the published package, so production builds do not depend on
 the sibling checkout. When upgrading the DSL, update the dependency and lockfile
 together, then refresh and verify the bundled examples:
@@ -68,7 +69,7 @@ fixture bindings and wraps CSV/XML/text inputs as JSON strings for the JSON
 input editor. The example suite checks the installed DSL against their expected
 outputs. For the two crypto examples, it instead verifies the unsupported-runtime
 diagnostic: `hash()` and `rsaSign()` currently depend on CommonJS `require` and
-are unavailable in browsers and native Node ESM. The other 110 examples are
+are unavailable in browsers and native Node ESM. The other 111 examples are
 checked against their expected outputs.
 
 Real-system draft tests can call and change configured destinations. Choose **Mocks** for isolated fixture-based execution; an execution's test label alone does not make real connector calls a dry run.
@@ -96,11 +97,13 @@ Historical M5 visual verification (7 October 2026): the Deldo mock flow complete
 
 Use Node 22 (matching CI), then run `npm ci`, `npm test`, `npm run test:components`, `npm run lint`, `npx tsc --noEmit` and `npm run build`.
 
-`npm test` passes 120 tests: 112 DSL example fixtures and eight gallery/helper/API/sample checks (the separate live Azure browser test is opt-in and skipped locally). `npm run test:components` now passes **24** Vitest/React Testing Library tests. They cover authoring, real/mock selection, exact unsaved snapshots, save-before-deploy, conflict display, permissions, execution inspection/recovery acknowledgements, keeping saved tokens on non-401 failures, terminal polling, distributed item selection/inspection/retry commands, replay capability gating/lost responses and partial stage counts. Browser-dependent editor boundaries, routing/session context and network calls are mocked. These are component tests, not a new browser walkthrough.
+`npm test` passes 121 tests: 113 DSL example fixtures and eight gallery/helper/API/sample checks (the separate live Azure browser test is opt-in and skipped locally). `npm run test:components` now passes **24** Vitest/React Testing Library tests. They cover authoring, real/mock selection, exact unsaved snapshots, save-before-deploy, conflict display, permissions, execution inspection/recovery acknowledgements, keeping saved tokens on non-401 failures, terminal polling, distributed item selection/inspection/retry commands, replay capability gating/lost responses and partial stage counts. Browser-dependent editor boundaries, routing/session context and network calls are mocked. These are component tests, not a new browser walkthrough.
 
 The earlier dependency warning about Next.js 16.2.3/Axios was historical: the second-review package upgraded Next to >=16.4.0 and Axios to >=1.20.0. Re-run `npm audit` at release time; an old audit is not a current security guarantee.
 
 On 3 November 2026, the compatible patch refresh resolved Next.js to 16.4.4, DOMPurify to 3.4.17 and follow-redirects to 1.16.2. `npm audit --omit=dev` reported zero vulnerabilities. The full development dependency audit still reported 16 moderate and two high advisories; these are not claimed fixed. The standard production build passed with the updated Next.js version.
+
+On 17 December 2026, the DSL-only update to 0.7.27 passed 121 Node tests, 24 component tests and the production build. Lint reported no errors and three existing hook-dependency warnings. The current production dependency audit reports one high advisory (DOMPurify) and three moderate advisories (Monaco Editor, Next.js and semver); the full install audit reports 10 moderate, three high and two critical advisories. Next.js also stopped the first build with a security upgrade notice; the same build succeeded on retry while retaining the warning. These existing framework/editor dependencies were unchanged by the DSL update and require a separate security update. The isolated `@elwood-lang/core@0.7.27` install reported no dependency advisories.
 
 ## Distributed item controls
 
