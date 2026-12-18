@@ -51,8 +51,8 @@ The backend handoff includes separate installation smoke commands for Deldo and 
 
 ## DSL alignment and validation
 
-The portal pins the TypeScript DSL package `@elwood-lang/core` to 0.7.27.
-This matches the Core/Json 0.7.27 language release, including keyword property names such as `$.from.address`.
+The portal pins the TypeScript DSL package `@elwood-lang/core` to 0.7.28.
+This matches the Core/Json 0.7.28 language release, including the [per-evaluation clock API](https://github.com/max-favilli/elwood/blob/main/docs/replay-clock.md) for hosts that replay scripts. The playground uses the default live clock. Keyword property names such as `$.from.address` remain supported.
 It uses the published package, so production builds do not depend on
 the sibling checkout. When upgrading the DSL, update the dependency and lockfile
 together, then refresh and verify the bundled examples:
@@ -106,6 +106,8 @@ On 3 November 2026, the compatible patch refresh resolved Next.js to 16.4.4, DOM
 On 17 December 2026, the dependency security refresh updated Next.js and `eslint-config-next` to **16.5.3**, the Monaco DOMPurify override to **3.5.1**, and the affected transitive dependencies, including Vite, cross-spawn, Undici, Zod, semver and TypeScript ESLint. The DOMPurify override remains necessary because Monaco 0.57.0 pins an older version; the patched version addresses its [template sanitization advisory](https://github.com/cure53/DOMPurify/security/advisories/GHSA-hrxw-jjj6-2g2j). Next.js and Vite include the fixes described in their [Next.js](https://github.com/vercel/next.js/security/advisories/GHSA-mfr8-8qww-v76h) and [Vite](https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7) advisories.
 
 A fresh `npm ci`, `npm audit` and `npm audit --omit=dev` report **zero vulnerabilities**, down from 15 affected packages (two critical, three high and 10 moderate). Validation passes 121 Node tests (one opt-in live Azure test skipped), 24 component tests, type checking and the production build; the build succeeds on its first attempt without the earlier security warning. Lint has no errors and the same three existing hook-dependency warnings. Elwood DSL remains pinned to 0.7.27. These audit results are dated observations; rerun both audits when updating or releasing dependencies.
+
+The 18 December 2026 DSL alignment to 0.7.28 passed the same 121 Node tests, 24 component tests, type check and production build. Installation reports zero dependency vulnerabilities; lint retains the same three hook-dependency warnings. The playground continues to use the live clock unless its host explicitly supplies the new evaluation option.
 
 ## Distributed item controls
 
